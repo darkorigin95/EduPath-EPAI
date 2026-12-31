@@ -6,6 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import com.edupath.app.Page
 import com.edupath.app.courses.courses
+import com.edupath.app.lang.t
 
 private fun prefs(context: Context) =
     context.getSharedPreferences("progress", Context.MODE_PRIVATE)
@@ -20,13 +21,13 @@ fun ProgressScreen(onBack: () -> Unit) {
     val p = prefs(LocalContext.current)
     val done = p.getStringSet("done", emptySet()).orEmpty()
 
-    Page("Progress") {
+    Page(t("Progress", "እድገት")) {
         courses.forEach { course ->
             val count = course.lessons.count { it.id in done }
-            Text("${course.title}: $count of ${course.lessons.size} lessons")
+            Text(t(course.title, course.titleAm) + ": $count/${course.lessons.size}")
             LinearProgressIndicator(progress = { count.toFloat() / course.lessons.size })
         }
-        Text("Best quiz score: ${p.getInt("best", 0)}")
-        TextButton(onClick = onBack) { Text("Back") }
+        Text(t("Best quiz score", "ከፍተኛ የጥያቄ ውጤት") + ": ${p.getInt("best", 0)}")
+        TextButton(onClick = onBack) { Text(t("Back", "ተመለስ")) }
     }
 }
