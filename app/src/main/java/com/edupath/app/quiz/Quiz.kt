@@ -5,24 +5,9 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
 import com.edupath.app.Page
+import com.edupath.app.engine.Content
 import com.edupath.app.lang.t
 import com.edupath.app.progress.saveBestScore
-
-data class Question(
-    val text: String, val textAm: String,
-    val options: List<String>, val optionsAm: List<String>,
-    val answer: Int
-)
-
-val questions = listOf(
-    Question("Which is an input device?", "የግቤት መሣሪያ የትኛው ነው?",
-        listOf("Monitor", "Keyboard", "Speaker"), listOf("ሞኒተር", "ኪቦርድ", "ድምጽ ማጉያ"), 1),
-    Question("Which password is strongest?", "በጣም ጠንካራው የይለፍ ቃል የትኛው ነው?",
-        listOf("123456", "yourname", "River!Lamp7Goat"), listOf("123456", "yourname", "River!Lamp7Goat"), 2),
-    Question("What is active recall?", "በማስታወስ ማጥናት ምንድን ነው?",
-        listOf("Remembering without looking", "Rereading", "Highlighting"),
-        listOf("ሳያዩ ማስታወስ", "ደግሞ ማንበብ", "በቀለም ማስመር"), 0)
-)
 
 @Composable
 fun QuizScreen(onBack: () -> Unit) {
@@ -30,6 +15,7 @@ fun QuizScreen(onBack: () -> Unit) {
     var score by rememberSaveable { mutableStateOf(0) }
     var picked by rememberSaveable { mutableStateOf(-1) }
 
+    val questions = Content.questions
     Page(t("Quiz", "ጥያቄዎች")) {
         if (index < questions.size) {
             val q = questions[index]

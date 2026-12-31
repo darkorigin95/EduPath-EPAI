@@ -16,6 +16,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.edupath.app.courses.CoursesScreen
+import com.edupath.app.engine.loadContent
+import com.edupath.app.tutor.TutorScreen
 import com.edupath.app.courses.LessonsScreen
 import com.edupath.app.navigation.Routes
 import com.edupath.app.progress.ProgressScreen
@@ -24,6 +26,7 @@ import com.edupath.app.quiz.QuizScreen
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        loadContent(this)
         setContent { EduPathApp() }
     }
 }
@@ -44,6 +47,7 @@ fun EduPathApp() {
                     Page("EduPath-EPAI") {
                         Button(onClick = { nav.navigate(Routes.COURSES) }) { Text(t("Courses", "ኮርሶች")) }
                         Button(onClick = { nav.navigate(Routes.QUIZ) }) { Text(t("Quiz", "ጥያቄዎች")) }
+                        Button(onClick = { nav.navigate(Routes.AI) }) { Text(t("Tutor", "አስጠኚ")) }
                         Button(onClick = { nav.navigate(Routes.PROGRESS) }) { Text(t("Progress", "እድገት")) }
                         Button(onClick = { nav.navigate(Routes.SETTINGS) }) { Text(t("Settings", "ቅንብሮች")) }
                     }
@@ -62,6 +66,9 @@ fun EduPathApp() {
                 }
                 composable(Routes.QUIZ) {
                     QuizScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.AI) {
+                    TutorScreen(amharic, onBack = { nav.popBackStack() })
                 }
                 composable(Routes.PROGRESS) {
                     ProgressScreen(onBack = { nav.popBackStack() })

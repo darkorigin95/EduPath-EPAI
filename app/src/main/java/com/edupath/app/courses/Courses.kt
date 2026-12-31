@@ -5,30 +5,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import com.edupath.app.Page
+import com.edupath.app.engine.Content
+import com.edupath.app.engine.Course
 import com.edupath.app.lang.t
 
-data class Lesson(val id: String, val title: String, val titleAm: String, val text: String, val textAm: String)
-data class Course(val id: String, val title: String, val titleAm: String, val lessons: List<Lesson>)
-
-// Sample content. Replace with teacher-approved lessons.
-val courses = listOf(
-    Course("digital", "Digital Literacy", "ዲጂታል እውቀት", listOf(
-        Lesson("d1", "What is a computer?", "ኮምፒውተር ምንድን ነው?",
-            "A computer takes input, processes it, stores data and gives output.",
-            "ኮምፒውተር መረጃ ይቀበላል፣ ያቀናብራል፣ ያከማቻል እንዲሁም ውጤት ይሰጣል።"),
-        Lesson("d2", "Strong passwords", "ጠንካራ የይለፍ ቃል",
-            "Use a long, different password for each account and never share it.",
-            "ለእያንዳንዱ መለያ ረጅምና የተለየ የይለፍ ቃል ይጠቀሙ፤ ለማንም አያጋሩ።")
-    )),
-    Course("study", "Study Skills", "የጥናት ክህሎት", listOf(
-        Lesson("s1", "Active recall", "በማስታወስ ማጥናት",
-            "Close the book and try to remember the idea, then check.",
-            "መጽሐፉን ዘግተው ሀሳቡን ለማስታወስ ይሞክሩ፣ ከዚያ ያረጋግጡ።"),
-        Lesson("s2", "Spaced review", "በጊዜ የተከፋፈለ ክለሳ",
-            "Review a topic several times over days, not all at once.",
-            "አንድን ርዕስ በአንድ ጊዜ ሳይሆን በተለያዩ ቀናት ደጋግመው ይከልሱ።")
-    ))
-)
+val courses: List<Course> get() = Content.courses
 
 @Composable
 fun CoursesScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {

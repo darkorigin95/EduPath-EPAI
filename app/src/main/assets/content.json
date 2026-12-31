@@ -1,0 +1,144 @@
+{
+ "courses": [
+  {
+   "id": "digital",
+   "title": "Digital Literacy",
+   "titleAm": "ዲጂታል እውቀት",
+   "lessons": [
+    {
+     "id": "d1",
+     "title": "What is a computer?",
+     "titleAm": "ኮምፒውተር ምንድን ነው?",
+     "text": "A computer takes input, processes it, stores data and gives output.",
+     "textAm": "ኮምፒውተር መረጃ ይቀበላል፣ ያቀናብራል፣ ያከማቻል እንዲሁም ውጤት ይሰጣል።"
+    },
+    {
+     "id": "d2",
+     "title": "Strong passwords",
+     "titleAm": "ጠንካራ የይለፍ ቃል",
+     "text": "Use a long, different password for each account and never share it.",
+     "textAm": "ለእያንዳንዱ መለያ ረጅምና የተለየ የይለፍ ቃል ይጠቀሙ፤ ለማንም አያጋሩ።"
+    }
+   ]
+  },
+  {
+   "id": "study",
+   "title": "Study Skills",
+   "titleAm": "የጥናት ክህሎት",
+   "lessons": [
+    {
+     "id": "s1",
+     "title": "Active recall",
+     "titleAm": "በማስታወስ ማጥናት",
+     "text": "Close the book and try to remember the idea, then check.",
+     "textAm": "መጽሐፉን ዘግተው ሀሳቡን ለማስታወስ ይሞክሩ፣ ከዚያ ያረጋግጡ።"
+    },
+    {
+     "id": "s2",
+     "title": "Spaced review",
+     "titleAm": "በጊዜ የተከፋፈለ ክለሳ",
+     "text": "Review a topic several times over days, not all at once.",
+     "textAm": "አንድን ርዕስ በአንድ ጊዜ ሳይሆን በተለያዩ ቀናት ደጋግመው ይከልሱ።"
+    }
+   ]
+  },
+  {
+   "id": "math",
+   "title": "Math Basics",
+   "titleAm": "መሠረታዊ ሒሳብ",
+   "lessons": [
+    {
+     "id": "m1",
+     "title": "Fractions",
+     "titleAm": "ክፍልፋይ",
+     "text": "A fraction shows parts of a whole. In 3/4 the whole has 4 equal parts and we take 3.",
+     "textAm": "ክፍልፋይ የአንድ ሙሉ ነገር ክፍልን ያሳያል። በ3/4 ሙሉው 4 እኩል ክፍሎች አሉት፤ 3ቱን እንወስዳለን።"
+    },
+    {
+     "id": "m2",
+     "title": "Percentages",
+     "titleAm": "መቶኛ",
+     "text": "A percentage is a number out of 100. 25% of 80 is 20.",
+     "textAm": "መቶኛ ከ100 ውስጥ ያለ ድርሻ ነው። የ80 25% 20 ነው።"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "text": "Which is an input device?",
+   "textAm": "የግቤት መሣሪያ የትኛው ነው?",
+   "options": [
+    "Monitor",
+    "Keyboard",
+    "Speaker"
+   ],
+   "optionsAm": [
+    "ሞኒተር",
+    "ኪቦርድ",
+    "ድምጽ ማጉያ"
+   ],
+   "answer": 1
+  },
+  {
+   "text": "Which password is strongest?",
+   "textAm": "በጣም ጠንካራው የይለፍ ቃል የትኛው ነው?",
+   "options": [
+    "123456",
+    "yourname",
+    "River!Lamp7Goat"
+   ],
+   "optionsAm": [
+    "123456",
+    "yourname",
+    "River!Lamp7Goat"
+   ],
+   "answer": 2
+  },
+  {
+   "text": "What is active recall?",
+   "textAm": "በማስታወስ ማጥናት ምንድን ነው?",
+   "options": [
+    "Remembering without looking",
+    "Rereading",
+    "Highlighting"
+   ],
+   "optionsAm": [
+    "ሳያዩ ማስታወስ",
+    "ደግሞ ማንበብ",
+    "በቀለም ማስመር"
+   ],
+   "answer": 0
+  },
+  {
+   "text": "What is half of 3/4?",
+   "textAm": "የ3/4 ግማሽ ስንት ነው?",
+   "options": [
+    "3/8",
+    "3/2",
+    "6/4"
+   ],
+   "optionsAm": [
+    "3/8",
+    "3/2",
+    "6/4"
+   ],
+   "answer": 0
+  },
+  {
+   "text": "What is 25% of 80?",
+   "textAm": "የ80 25% ስንት ነው?",
+   "options": [
+    "25",
+    "20",
+    "40"
+   ],
+   "optionsAm": [
+    "25",
+    "20",
+    "40"
+   ],
+   "answer": 1
+  }
+ ]
+}
