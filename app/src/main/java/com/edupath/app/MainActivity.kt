@@ -17,6 +17,7 @@ import androidx.navigation.compose.rememberNavController
 import com.edupath.app.courses.CoursesScreen
 import com.edupath.app.courses.LessonsScreen
 import com.edupath.app.navigation.Routes
+import com.edupath.app.quiz.QuizScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,6 +37,7 @@ fun EduPathApp() {
                 composable(Routes.HOME) {
                     Page("EduPath-EPAI") {
                         Button(onClick = { nav.navigate(Routes.COURSES) }) { Text("Courses") }
+                        Button(onClick = { nav.navigate(Routes.QUIZ) }) { Text("Quiz") }
                         Button(onClick = { nav.navigate(Routes.SETTINGS) }) { Text("Settings") }
                     }
                 }
@@ -50,6 +52,9 @@ fun EduPathApp() {
                         courseId = entry.arguments?.getString("courseId").orEmpty(),
                         onBack = { nav.popBackStack() }
                     )
+                }
+                composable(Routes.QUIZ) {
+                    QuizScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.SETTINGS) {
                     Page("Settings") {
