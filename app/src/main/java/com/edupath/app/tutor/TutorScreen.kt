@@ -5,10 +5,13 @@ import androidx.compose.runtime.*
 import com.edupath.app.Page
 import com.edupath.app.engine.Content
 import com.edupath.app.engine.RuleTutor
+import com.edupath.app.curriculum.curriculumLessons
+import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun TutorScreen(amharic: Boolean, onBack: () -> Unit) {
-    val tutor = remember { RuleTutor(Content.courses) }
+    val context = LocalContext.current
+    val tutor = remember { RuleTutor(Content.courses + curriculumLessons(context)) }
     var input by remember { mutableStateOf("") }
     var answer by remember { mutableStateOf("") }
     fun t(en: String, am: String) = if (amharic) am else en

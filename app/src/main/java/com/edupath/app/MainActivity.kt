@@ -17,6 +17,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.edupath.app.courses.CoursesScreen
 import com.edupath.app.engine.loadContent
+import com.edupath.app.curriculum.CurriculumScreen
 import com.edupath.app.tutor.TutorScreen
 import com.edupath.app.courses.LessonsScreen
 import com.edupath.app.navigation.Routes
@@ -45,6 +46,7 @@ fun EduPathApp() {
             NavHost(nav, startDestination = Routes.HOME) {
                 composable(Routes.HOME) {
                     Page("EduPath-EPAI") {
+                        Button(onClick = { nav.navigate("curriculum") }) { Text(t("University", "ዩኒቨርሲቲ")) }
                         Button(onClick = { nav.navigate(Routes.COURSES) }) { Text(t("Courses", "ኮርሶች")) }
                         Button(onClick = { nav.navigate(Routes.QUIZ) }) { Text(t("Quiz", "ጥያቄዎች")) }
                         Button(onClick = { nav.navigate(Routes.AI) }) { Text(t("Tutor", "አስጠኚ")) }
@@ -66,6 +68,9 @@ fun EduPathApp() {
                 }
                 composable(Routes.QUIZ) {
                     QuizScreen(onBack = { nav.popBackStack() })
+                }
+                composable("curriculum") {
+                    CurriculumScreen(amharic, onBack = { nav.popBackStack() })
                 }
                 composable(Routes.AI) {
                     TutorScreen(amharic, onBack = { nav.popBackStack() })
