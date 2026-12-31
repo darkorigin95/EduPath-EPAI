@@ -1,15 +1,14 @@
-name: Stage 1
+name: Update app
 on: [push, workflow_dispatch]
 permissions:
   contents: write
 jobs:
-  stage1:
+  update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Unpack
-        run: |
-          if [ -f EduPath-Stage1.zip ]; then unzip -oq EduPath-Stage1.zip; fi
+      - run: |
+          if [ -f EduPath-update.zip ]; then unzip -oq EduPath-update.zip; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -20,15 +19,15 @@ jobs:
       - run: gradle :app:testDebugUnitTest :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: EduPath-stage1-apk
+          name: EduPath-apk
           path: app/build/outputs/apk/debug/app-debug.apk
       - name: Save only after success
         run: |
-          if [ -f EduPath-Stage1.zip ]; then
+          if [ -f EduPath-update.zip ]; then
             git config user.name github-actions
             git config user.email github-actions@github.com
-            git rm -q EduPath-Stage1.zip
+            git rm -q EduPath-update.zip
             git add app
-            git commit -qm "Add Stage 1 offline engine"
+            git commit -qm "App update"
             git push
           fi
