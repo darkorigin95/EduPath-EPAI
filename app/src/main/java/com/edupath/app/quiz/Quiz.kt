@@ -1,5 +1,7 @@
 package com.edupath.app.quiz
 
+import androidx.compose.ui.platform.LocalContext
+import com.edupath.app.progress.saveBestScore
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -38,6 +40,8 @@ fun QuizScreen(onBack: () -> Unit) {
                 Button(onClick = { index++; picked = -1 }) { Text("Next") }
             }
         } else {
+            val context = LocalContext.current
+            LaunchedEffect(Unit) { saveBestScore(context, score) }
             Text("Your score: $score of ${questions.size}")
             Button(onClick = { index = 0; score = 0 }) { Text("Try again") }
         }
