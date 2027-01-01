@@ -7,25 +7,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Unpack AI Core
-        run: |
-          Z=EduPath-EPAI-ai-core.zip
-          if [ -f "$Z" ]; then
-            unzip -q "$Z" -d /tmp/u
-            cp -r /tmp/u/EduPath-EPAI/backend .
-            cp /tmp/u/EduPath-EPAI/README.md backend/
-            git config user.name github-actions
-            git config user.email github-actions@github.com
-            git rm -q "$Z"
-            git add backend
-            git commit -qm "Add AI Core"
-            git push
-          fi
+      - run: |
+          if [ -f EduPath-epai.zip ]; then unzip -oq EduPath-epai.zip; fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Test
-        working-directory: backend
+      - run: cd backend && pip install -r requirements.txt && python -m pytest -q
+      - name: Save only after success
         run: |
-          pip install -r requirements.txt
-          python -m pytest -q
+          if [ -f EduPath-epai.zip ]; then
+            git config user.name github-actions
+            git config user.email github-actions@github.com
+            git rm -q EduPath-epai.zip
+            git add backend docs
+            git commit -qm "EPAI provider rules"
+            git push
+          fi
