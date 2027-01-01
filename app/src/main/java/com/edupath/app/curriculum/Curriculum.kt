@@ -83,7 +83,8 @@ private fun CourseList(context: Context, open: (String) -> Unit) {
                 list.arrays().forEach { c ->
                     val mark = if ("${c.getString(0)}.json" in ready) " ✓" else ""
                     OutlinedButton(onClick = { open(c.getString(0)) }) {
-                        Text("${c.getString(1)}: ${c.getString(2)} (${c.getString(3)})$mark")
+                        val dept = if ("department" in c.getString(3)) " (department-dependent)" else ""
+                        Text("${c.getString(1)}: ${c.getString(2)}$dept$mark")
                     }
                 }
             }
