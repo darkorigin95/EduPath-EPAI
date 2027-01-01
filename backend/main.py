@@ -3,6 +3,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from ai_core import policy
+from ai_core.agent import Agent
 from ai_core.engine import Engine
 from ai_core.providers import load_providers
 from ai_core.store import Store
@@ -97,3 +98,13 @@ def set_provider(name: str, enabled: bool, priority: int, u=Depends(current_user
 def tasks(u=Depends(current_user)):
     policy.require(u["role"], "owner")
     return engine.store.run("SELECT * FROM tasks ORDER BY id DESC LIMIT 50")
+
+agent = Agent(engine.store)
+
+@app.post("/epai/goals")
+def epai_goal(g: Goal, u=Depends(current_user)):
+    return agent.submit(u["role"], g.goal)
+
+@app.post("/epai/jobs/{jid}/approve")
+def epai_approve(jid: int, u=Depends(current_user)):
+    return agent.approve(u["role"], jid)
