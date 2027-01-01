@@ -1,1 +1,214 @@
-{"institution": "Jinka University", "years": [{"year": 1, "programs": [{"name": "Natural Science", "semesters": [[["flen1011", "FLEn 1011", "Communicative English I", "3 Cr."], ["math1011ns", "Math 1011", "Mathematics for Natural Science", "3 Cr."], ["phys1011", "Phys 1011", "General Physics", "3 Cr."], ["psyc1011", "PsyL 1011", "General Psychology and Life Skills", "3 Cr."], ["loct1011", "LoCT 1011", "Logic and Critical Thinking", "3 Cr."], ["gees1011", "GeES 1011", "Geography of Ethiopia and the Horn", "3 Cr."], ["spsc1011", "SpSc 1011", "Physical Fitness", "P/F"]], [["flen1012", "FLEn 1012", "Communicative English II", "3 Cr."], ["anth1012", "Anth 1012", "Social Anthropology", "2 Cr."], ["mcie1012", "MCiE 1012/1022", "Moral and Citizenship Education", "2 Cr."], ["hist1012", "Hist 1012", "History of Ethiopia and the Horn", "3 Cr."], ["gltr1012", "GlTr 1012", "Global Trends", "2 Cr."], ["snie1012", "SNIE 1012", "Inclusiveness", "2 Cr."], ["mgmt1012", "MGMT 1012", "Entrepreneurship", "3 Cr."], ["chem1012", "Chem 1012", "General Chemistry", "3 Cr., department-dependent"], ["biol1012", "Biol 1012", "General Biology", "3 Cr., department-dependent"]]]}, {"name": "Social Science", "semesters": [[["flen1011", "FLEn 1011", "Communicative English I", "3 Cr."], ["math1011ss", "Math 1011", "Mathematics for Social Science", "3 Cr."], ["psyc1011", "PsyL 1011", "General Psychology and Life Skills", "3 Cr."], ["loct1011", "LoCT 1011", "Logic and Critical Thinking", "3 Cr."], ["gees1011", "GeES 1011", "Geography of Ethiopia and the Horn", "3 Cr."], ["econ1011", "Econ 1011", "Introduction to Economics", "3 Cr."], ["spsc1011", "SpSc 1011", "Physical Fitness", "P/F"]], [["flen1012", "FLEn 1012", "Communicative English II", "3 Cr."], ["anth1012", "Anth 1012", "Social Anthropology", "2 Cr."], ["mcie1012", "MCiE 1012/1022", "Moral and Citizenship Education", "2 Cr."], ["hist1012", "Hist 1012", "History of Ethiopia and the Horn", "3 Cr."], ["gltr1012", "GlTr 1012", "Global Trends", "2 Cr."], ["snie1012", "SNIE 1012", "Inclusiveness", "2 Cr."], ["mgmt1012", "MGMT 1012", "Entrepreneurship", "3 Cr."], ["emte1012", "EmTE 1012", "Introduction to Emerging Technologies", "3 Cr., department-dependent"]]]}]}]}
+{
+ "institution": "Jinka University",
+ "years": [
+  {
+   "year": 1,
+   "programs": [
+    {
+     "name": "Natural Science",
+     "semesters": [
+      [
+       [
+        "flen1011",
+        "FLEn 1011",
+        "Communicative English Language Skills I",
+        "3 Cr."
+       ],
+       [
+        "math1011ns",
+        "Math 1011",
+        "Mathematics for Natural Science",
+        "3 Cr."
+       ],
+       [
+        "phys1011",
+        "Phys 1011",
+        "General Physics",
+        "3 Cr."
+       ],
+       [
+        "psyc1011",
+        "Psyc / PsyL 1011",
+        "General Psychology and Life Skills",
+        "3 Cr."
+       ],
+       [
+        "loct1011",
+        "LoCT 1011",
+        "Logic and Critical Thinking",
+        "3 Cr."
+       ],
+       [
+        "gees1011",
+        "GeES 1011",
+        "Geography of Ethiopia and the Horn",
+        "3 Cr."
+       ],
+       [
+        "spsc1011",
+        "SpSc 1011",
+        "Physical Fitness",
+        "P/F"
+       ]
+      ],
+      [
+       [
+        "flen1012",
+        "FLEn 1012",
+        "Communicative English Language Skills II",
+        "3 Cr."
+       ],
+       [
+        "anth1012",
+        "Anth 1012",
+        "Social Anthropology",
+        "2 Cr."
+       ],
+       [
+        "mcie1012",
+        "MCiE 1022 / 1012",
+        "Moral and Citizenship Education (Civics)",
+        "2 Cr."
+       ],
+       [
+        "hist1012",
+        "Hist 1012",
+        "History of Ethiopia and the Horn",
+        "3 Cr."
+       ],
+       [
+        "gltr1012",
+        "GlTr 1012",
+        "Global Trends",
+        "2 Cr."
+       ],
+       [
+        "snie1012",
+        "SNIE 1012",
+        "Inclusiveness",
+        "2 Cr."
+       ],
+       [
+        "mgmt1012",
+        "MGMT 1012",
+        "Entrepreneurship",
+        "3 Cr."
+       ],
+       [
+        "chem1012",
+        "Chem 1012",
+        "General Chemistry",
+        "3 Cr., department-dependent"
+       ],
+       [
+        "biol1012",
+        "Biol 1012",
+        "General Biology",
+        "3 Cr., department-dependent"
+       ]
+      ]
+     ]
+    },
+    {
+     "name": "Social Science",
+     "semesters": [
+      [
+       [
+        "flen1011",
+        "FLEn 1011",
+        "Communicative English Language Skills I",
+        "3 Cr."
+       ],
+       [
+        "math1011ss",
+        "Math 1011",
+        "Mathematics for Social Science",
+        "3 Cr."
+       ],
+       [
+        "psyc1011",
+        "Psyc / PsyL 1011",
+        "General Psychology and Life Skills",
+        "3 Cr."
+       ],
+       [
+        "loct1011",
+        "LoCT 1011",
+        "Logic and Critical Thinking",
+        "3 Cr."
+       ],
+       [
+        "gees1011",
+        "GeES 1011",
+        "Geography of Ethiopia and the Horn",
+        "3 Cr."
+       ],
+       [
+        "econ1011",
+        "Econ 1011",
+        "Introduction to Economics",
+        "3 Cr."
+       ],
+       [
+        "spsc1011",
+        "SpSc 1011",
+        "Physical Fitness",
+        "P/F"
+       ]
+      ],
+      [
+       [
+        "flen1012",
+        "FLEn 1012",
+        "Communicative English Language Skills II",
+        "3 Cr."
+       ],
+       [
+        "anth1012",
+        "Anth 1012",
+        "Social Anthropology",
+        "2 Cr."
+       ],
+       [
+        "mcie1012",
+        "MCiE 1022 / 1012",
+        "Moral and Citizenship Education (Civics)",
+        "2 Cr."
+       ],
+       [
+        "hist1012",
+        "Hist 1012",
+        "History of Ethiopia and the Horn",
+        "3 Cr."
+       ],
+       [
+        "gltr1012",
+        "GlTr 1012",
+        "Global Trends",
+        "2 Cr."
+       ],
+       [
+        "snie1012",
+        "SNIE 1012",
+        "Inclusiveness",
+        "2 Cr."
+       ],
+       [
+        "mgmt1012",
+        "MGMT 1012",
+        "Entrepreneurship",
+        "3 Cr."
+       ],
+       [
+        "emte1012",
+        "EmTE 1012",
+        "Introduction to Emerging Technologies",
+        "3 Cr., department-dependent"
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
