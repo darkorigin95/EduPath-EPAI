@@ -1,10 +1,12 @@
 """Core engine: route, permit, build context, call with fallback, record."""
 import time, uuid
-from . import policy, providers as pv, tools
+from . import policy, tools
+from .orchestrator import Orchestrator
 
 class Engine:
     def __init__(self, store, providers, daily_limit=100):
         self.store, self.providers, self.daily_limit = store, providers, daily_limit
+        self.orch = Orchestrator(store)
 
     def context(self, user, conv, mode, text, hits):
         system = policy.MODES[mode][1]
@@ -28,14 +30,16 @@ class Engine:
             answer, name, source = str(tools.calculate(text[5:].strip())), "calculator", "tool"
         else:
             messages = self.context(user, conv, mode, text, hits)
-            for p in pv.select(self.providers, policy.MODES[mode][0]):
+            for p in self.orch.candidates(self.providers, policy.MODES[mode][0], role):
                 try:
                     out = p.complete(messages)
                     if not out or not out.strip():
                         raise ValueError("empty response")
                     answer, name = out, p.name
+                    self.orch.record(user, mode, p.name, "done")
                     break
                 except Exception as e:  # log it, then try the next provider
+                    self.orch.failed(user, mode, p.name, e)
                     self.store.run("INSERT INTO errors(provider,detail,ts) VALUES(?,?,?)", p.name, type(e).__name__, time.time())
         if answer is None:
             source = "knowledge_base" if hits else "unavailable"

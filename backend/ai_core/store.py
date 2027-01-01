@@ -2,6 +2,8 @@
 import re, sqlite3, threading, time
 
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS tasks(id INTEGER PRIMARY KEY, user TEXT, mode TEXT, provider TEXT, status TEXT, detail TEXT, ts REAL);
+CREATE TABLE IF NOT EXISTS provider_settings(name TEXT PRIMARY KEY, enabled INTEGER, priority INTEGER);
 CREATE TABLE IF NOT EXISTS history(id INTEGER PRIMARY KEY, user TEXT, conv TEXT, role TEXT, content TEXT, ts REAL);
 CREATE TABLE IF NOT EXISTS memory(user TEXT, key TEXT, value TEXT, PRIMARY KEY(user,key));
 CREATE TABLE IF NOT EXISTS knowledge(id INTEGER PRIMARY KEY, title TEXT, body TEXT, author TEXT, approved INTEGER);

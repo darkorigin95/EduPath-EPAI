@@ -78,3 +78,22 @@ def propose(g: Goal, u=Depends(current_user)):
 @app.post("/ai/dev/{wid}/{decision}")
 def decide(wid: int, decision: str, u=Depends(current_user)):
     return engine.decide(u["role"], wid, decision)
+
+@app.get("/ai/providers")
+def providers(u=Depends(current_user)):
+    policy.require(u["role"], "owner")
+    o = engine.orch
+    return [{"name": p.name, "enabled": o.setting(p)[0], "priority": o.setting(p)[1],
+             "today": o.used(p.name, 86400), "month": o.used(p.name, 30 * 86400),
+             "blocked_for_students": o.blocked(p, "student")} for p in engine.providers]
+
+@app.post("/ai/providers/{name}")
+def set_provider(name: str, enabled: bool, priority: int, u=Depends(current_user)):
+    policy.require(u["role"], "owner")
+    engine.store.run("INSERT OR REPLACE INTO provider_settings VALUES(?,?,?)", name, int(enabled), priority)
+    return {"saved": True}
+
+@app.get("/ai/tasks")
+def tasks(u=Depends(current_user)):
+    policy.require(u["role"], "owner")
+    return engine.store.run("SELECT * FROM tasks ORDER BY id DESC LIMIT 50")

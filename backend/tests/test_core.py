@@ -9,6 +9,7 @@ c = TestClient(main.app)
 def auth(t): return {"Authorization": f"Bearer {t}"}
 
 class Fake:
+    free = minors_ok = True
     def __init__(self, name, priority, fail=False):
         self.name, self.priority, self.fail, self.capabilities = name, priority, fail, set()
     def complete(self, messages):
@@ -45,3 +46,21 @@ def test_owner_approval_workflow():
     assert c.post(f"/ai/dev/{w['id']}/approved", headers=auth("s")).status_code == 403
     assert c.post(f"/ai/dev/{w['id']}/approved", headers=auth("o")).status_code == 200
     assert c.post(f"/ai/dev/{w['id']}/rejected", headers=auth("o")).status_code == 400
+
+def test_free_and_minor_rules():
+    paid, adult = Fake("paid", 1), Fake("adult", 2)
+    paid.free, adult.minors_ok = False, False
+    main.engine.providers = [paid, adult]
+    ask = lambda t: c.post("/ai/chat", json={"message": "hi"}, headers=auth(t)).json()["provider"]
+    assert ask("s") == "offline"
+    assert ask("t") == "adult"
+
+def test_owner_can_disable_and_limit():
+    p = Fake("lim", 1); p.daily_limit = 1
+    main.engine.providers = [p]
+    ask = lambda: c.post("/ai/chat", json={"message": "hi"}, headers=auth("s")).json()["provider"]
+    assert [ask(), ask()] == ["lim", "offline"]
+    p.daily_limit = 99
+    assert c.post("/ai/providers/lim?enabled=false&priority=1", headers=auth("o")).status_code == 200
+    assert ask() == "offline"
+    assert c.get("/ai/tasks", headers=auth("s")).status_code == 403
